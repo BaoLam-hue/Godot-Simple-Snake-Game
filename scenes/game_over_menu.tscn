@@ -1,0 +1,116 @@
+[gd_scene load_steps=8 format=3 uid="uid://cv3p2hlrvmv6c"]
+
+[ext_resource type="FontFile" uid="uid://wchmmpdugcqp" path="res://assets/MALDINI-Bold.otf" id="1_14ib6"]
+[ext_resource type="Script" uid="uid://ca2mp1tpsb6uo" path="res://scripts/game_over_menu.gd" id="1_cwb3k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prwox"]
+bg_color = Color(6.9789587e-07, 0.21334842, 0.30621576, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.4745098)
+shadow_size = 5
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ebp1"]
+bg_color = Color(1.3235956e-06, 0.57089424, 0.14099991, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwb3k"]
+bg_color = Color(0, 0.8426178, 0.030707419, 0.5294118)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ccgoi"]
+bg_color = Color(0.09803922, 0.7647059, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_81acl"]
+resource_local_to_scene = true
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="GameOverMenu" type="CanvasLayer"]
+script = ExtResource("1_cwb3k")
+
+[node name="GameOverPanel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -125.0
+offset_right = 200.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prwox")
+
+[node name="ResultLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -92.0
+offset_right = 113.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_14ib6")
+theme_override_font_sizes/font_size = 50
+text = "GAME OVER!"
+
+[node name="RestartButton" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = 28.0
+offset_right = 101.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_pressed_color = Color(2.466701e-07, 0.20466772, 1.6845763e-07, 1)
+theme_override_fonts/font = ExtResource("1_14ib6")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_6ebp1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cwb3k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ccgoi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_81acl")
+text = "Play Again"
+
+[connection signal="button_down" from="RestartButton" to="." method="_on_restart_button_button_down"]
+[connection signal="button_up" from="RestartButton" to="." method="_on_restart_button_button_up"]
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
